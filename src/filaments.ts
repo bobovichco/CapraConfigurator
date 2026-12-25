@@ -3,8 +3,7 @@ import type { FilamentMaterialId, ProductModelDefinition, ProductPart } from './
 
 const API_ROOT = 'https://filamentcolors.xyz/api'
 const LIBRARY_ROOT = 'https://filamentcolors.xyz'
-const AMAZON_TAG = 'capraaudio-20'
-const CACHE_PREFIX = 'capra-filament-cache'
+const CACHE_PREFIX = 'capra-filament-cache-v2'
 
 export type FilamentMaterial = {
   id: FilamentMaterialId
@@ -22,6 +21,22 @@ export type FilamentSwatch = {
   hex: string
   imageUrl?: string
   manufacturerPurchaseUrl?: string
+}
+
+const REFERRAL_PARAMETER = /^(aff|affiliate|sca_ref|ref|rfsn|irclickid|tag|linkcode|linkid|utm_)/i
+const REFERRAL_SHORTENER = /(^|\.)(amzn\.to|a\.co|bit\.ly|shareasale\.com|avantlink\.com)$/i
+
+/** Keep store links, but drop the referral tags FilamentColors.xyz adds. */
+export function cleanPurchaseUrl(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined
+  try {
+    const url = new URL(value)
+    if (url.protocol !== 'https:' || REFERRAL_SHORTENER.test(url.hostname)) return undefined
+    for (const name of [...url.searchParams.keys()]) {
+      if (REFERRAL_PARAMETER.test(name)) url.searchParams.delete(name)
+    }
+    return url.toString()
+  } catch { return undefined }
 }
 
 export type FilamentCombination = {
@@ -87,9 +102,7 @@ function normalizeSwatch(raw: ApiSwatch): FilamentSwatch | null {
     filamentType,
     hex,
     imageUrl: typeof raw.card_img === 'string' ? raw.card_img : typeof raw.image_front === 'string' ? raw.image_front : undefined,
-    manufacturerPurchaseUrl: typeof raw.mfr_purchase_link === 'string' && /^https:\/\//i.test(raw.mfr_purchase_link)
-      ? raw.mfr_purchase_link
-      : undefined,
+    manufacturerPurchaseUrl: cleanPurchaseUrl(raw.mfr_purchase_link),
   }
 }
 
@@ -234,11 +247,6 @@ export function filamentColorsSwatchUrl(swatch: FilamentSwatch) {
 
 export function filamentColorsBrowseUrl(material: FilamentMaterialId) {
   return `${LIBRARY_ROOT}/library/?${new URLSearchParams({ f: FILAMENT_MATERIALS[material].search })}`
-}
-
-export function amazonAffiliateUrl(swatch: FilamentSwatch) {
-  const keywords = `${swatch.manufacturer} ${swatch.colorName} ${swatch.filamentType} 1.75mm filament`
-  return `https://www.amazon.com/s?${new URLSearchParams({ k: keywords, tag: AMAZON_TAG })}`
 }
 
 export function clearFilamentRequestCacheForTests() {

@@ -46,10 +46,10 @@ describe('Filament Finder interface', () => {
     expect(brandLink.querySelector('img')).toHaveAttribute('src', './capra-watermark.svg')
   })
 
-  it('shows the action and required affiliate disclosure', () => {
+  it('shows the action without affiliate links or disclosures', () => {
     render(<App />)
     expect(screen.getByRole('button', { name: 'Find Filaments' })).toBeVisible()
-    expect(screen.getAllByText('As an Amazon Associate I earn from qualifying purchases.').length).toBeGreaterThan(0)
+    expect(document.body).not.toHaveTextContent(/amazon/i)
   })
 
   it('opens an accessible labelled dialog', () => {

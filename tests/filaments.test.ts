@@ -1,10 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
-  amazonAffiliateUrl,
   buildFilamentCombinations,
+  cleanPurchaseUrl,
   clearFilamentRequestCacheForTests,
   findFilamentRecommendations,
-  type FilamentSwatch,
 } from '../src/filaments'
 import { MODEL_183X, SATYR_4, type FilamentMaterialId } from '../src/products'
 
@@ -108,17 +107,11 @@ describe('filament matching', () => {
   })
 })
 
-it('builds a tagged Amazon US search without claiming an exact product', () => {
-  const swatch: FilamentSwatch = {
-    id: 7,
-    slug: 'maker-blue-petg',
-    manufacturer: 'Maker Brand',
-    colorName: 'Deep Blue',
-    filamentType: 'PETG-CF',
-    hex: '#123456',
-  }
-  const url = new URL(amazonAffiliateUrl(swatch))
-  expect(url.origin).toBe('https://www.amazon.com')
-  expect(url.searchParams.get('tag')).toBe('capraaudio-20')
-  expect(url.searchParams.get('k')).toBe('Maker Brand Deep Blue PETG-CF 1.75mm filament')
+it('strips referral tags from store links', () => {
+  expect(cleanPurchaseUrl('https://shop.example/products/pla?variant=42&aff=101')).toBe('https://shop.example/products/pla?variant=42')
+  expect(cleanPurchaseUrl('https://shop.example/pla?sca_ref=8.X&utm_source=a&utm_medium=b')).toBe('https://shop.example/pla')
+  expect(cleanPurchaseUrl('https://shop.example/pla')).toBe('https://shop.example/pla')
+  expect(cleanPurchaseUrl('https://amzn.to/abc')).toBeUndefined()
+  expect(cleanPurchaseUrl('http://shop.example/pla')).toBeUndefined()
+  expect(cleanPurchaseUrl(null)).toBeUndefined()
 })

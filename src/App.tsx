@@ -9,7 +9,7 @@ import {
   type PartCategory, type ProductConfigV2, type ProductModelDefinition,
 } from './products'
 import {
-  FILAMENT_MATERIALS, amazonAffiliateUrl, buildFilamentCombinations,
+  FILAMENT_MATERIALS, buildFilamentCombinations,
   filamentColorsBrowseUrl, filamentColorsSwatchUrl, findFilamentRecommendations,
   type FilamentRecommendation,
 } from './filaments'
@@ -710,8 +710,7 @@ function FilamentFinderDialog({ open, definition, colorway, onClose }: {
                   <td data-label="Used on"><span className="part-list">{item.parts.map((part) => part.name).join(', ')}</span></td>
                   <td data-label="Links"><div className="filament-links">{item.swatch ? <>
                     <a href={filamentColorsSwatchUrl(item.swatch)} target="_blank" rel="noopener noreferrer">View swatch</a>
-                    {item.swatch.manufacturerPurchaseUrl && <a href={item.swatch.manufacturerPurchaseUrl} target="_blank" rel="noopener noreferrer sponsored">Manufacturer</a>}
-                    <a className="amazon-link" href={amazonAffiliateUrl(item.swatch)} target="_blank" rel="noopener noreferrer sponsored">Search Amazon <small>(paid link)</small></a>
+                    {item.swatch.manufacturerPurchaseUrl && <a href={item.swatch.manufacturerPurchaseUrl} target="_blank" rel="noopener noreferrer">Manufacturer</a>}
                   </> : <a href={filamentColorsBrowseUrl(item.material)} target="_blank" rel="noopener noreferrer">Browse {material.label}</a>}</div></td>
                 </tr>
               })}</tbody>
@@ -722,7 +721,6 @@ function FilamentFinderDialog({ open, definition, colorway, onClose }: {
 
       <footer className="filament-dialog-footer">
         <p>Measured color data provided by <a href="https://filamentcolors.xyz/" target="_blank" rel="noopener noreferrer">FilamentColors.xyz</a>. Computer previews and physical filament may differ.</p>
-        <p className="affiliate-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
       </footer>
     </div>
   </dialog>
@@ -955,7 +953,7 @@ export default function App() {
         <button className="share-button" onClick={share}>{copied ? 'Link copied ✓' : 'Share this colorway'}</button>
       </aside>
     </section>
-    <footer><span>Capra Configurator</span><span>{model.name} · {model.ownershipNotice}</span><span>As an Amazon Associate I earn from qualifying purchases.</span></footer>
+    <footer><span>Capra Configurator</span><span>{model.name} · {model.ownershipNotice}</span></footer>
     <FilamentFinderDialog
       open={filamentFinderOpen}
       definition={model}

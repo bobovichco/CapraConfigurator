@@ -3,7 +3,7 @@ import type { FilamentMaterialId, ProductModelDefinition, ProductPart } from './
 
 const API_ROOT = 'https://filamentcolors.xyz/api'
 const LIBRARY_ROOT = 'https://filamentcolors.xyz'
-const CACHE_PREFIX = 'capra-filament-cache-v2'
+const CACHE_PREFIX = 'capra-filament-cache-v3'
 
 export type FilamentMaterial = {
   id: FilamentMaterialId
@@ -23,17 +23,19 @@ export type FilamentSwatch = {
   manufacturerPurchaseUrl?: string
 }
 
-const REFERRAL_PARAMETER = /^(aff|affiliate|sca_ref|ref|rfsn|irclickid|tag|linkcode|linkid|utm_)/i
-const REFERRAL_SHORTENER = /(^|\.)(amzn\.to|a\.co|bit\.ly|shareasale\.com|avantlink\.com)$/i
+// Only parameters that pick a product or option survive, so new referral tags
+// are dropped by default.
+const PRODUCT_PARAMETER = /^(variant|variantsid|id|product_id|sku|number|color|diameter|quantity|c|search|search_query|attribute_\w[\w-]*)$/i
+const REFERRAL_HOST = /(^|\.)(amzn\.to|a\.co|awin1\.com|collabs\.shop|shareasale\.com|avantlink\.com)$/i
 
 /** Keep store links, but drop the referral tags FilamentColors.xyz adds. */
 export function cleanPurchaseUrl(value: unknown): string | undefined {
   if (typeof value !== 'string') return undefined
   try {
     const url = new URL(value)
-    if (url.protocol !== 'https:' || REFERRAL_SHORTENER.test(url.hostname)) return undefined
+    if (url.protocol !== 'https:' || REFERRAL_HOST.test(url.hostname)) return undefined
     for (const name of [...url.searchParams.keys()]) {
-      if (REFERRAL_PARAMETER.test(name)) url.searchParams.delete(name)
+      if (!PRODUCT_PARAMETER.test(name)) url.searchParams.delete(name)
     }
     return url.toString()
   } catch { return undefined }

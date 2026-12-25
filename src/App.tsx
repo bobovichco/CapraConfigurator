@@ -735,7 +735,7 @@ export default function App() {
   const [colorway, setColorway] = useState<Colorway>(initialConfig.colors)
   const [variants, setVariants] = useState<Record<string, string>>(initialConfig.variants ?? {})
   const [theme, setTheme] = useState<Theme>(readTheme)
-  const [category, setCategory] = useState<PartCategory>('headband')
+  const [category, setCategory] = useState<PartCategory>(model.parts[0].category)
   const [selectedPart, setSelectedPart] = useState(model.parts[0].id)
   const [hexDraft, setHexDraft] = useState(colorway[model.parts[0].id])
   const [copied, setCopied] = useState(false)
@@ -760,7 +760,7 @@ export default function App() {
       setModelId(restoredModel.id)
       setColorway(config.colors)
       setVariants(config.variants ?? defaultVariants(restoredModel))
-      setCategory('headband')
+      setCategory(restoredModel.parts[0].category)
       setSelectedPart(restoredModel.parts[0].id)
       setSelectionPulseKey(0)
     }
@@ -793,7 +793,7 @@ export default function App() {
     setModelId(nextModel.id)
     setColorway({ ...nextModel.defaultColors })
     setVariants(defaultVariants(nextModel))
-    setCategory('headband')
+    setCategory(nextModel.parts[0].category)
     setSelectedPart(nextModel.parts[0].id)
     setSelectionPulseKey(0)
     const url = new URL(window.location.href)
@@ -913,7 +913,7 @@ export default function App() {
       <aside className="controls">
         <div className="controls-heading"><div><p className="eyebrow">CUSTOMIZE</p><h2>Pick a part.</h2></div><button className="reset-button" onClick={reset}>Reset</button></div>
         <div className="category-tabs" role="tablist" aria-label="Part categories">
-          {PART_CATEGORIES.map((item) => <button key={item.id} id={`category-${item.id}`} type="button" role="tab" aria-selected={category === item.id} aria-controls="category-parts" className={category === item.id ? 'active' : ''} onClick={() => chooseCategory(item.id)}>{item.name}</button>)}
+          {PART_CATEGORIES.filter((item) => model.parts.some((part) => part.category === item.id)).map((item) => <button key={item.id} id={`category-${item.id}`} type="button" role="tab" aria-selected={category === item.id} aria-controls="category-parts" className={category === item.id ? 'active' : ''} onClick={() => chooseCategory(item.id)}>{item.name}</button>)}
         </div>
         <div className="part-grid" id="category-parts" role="tabpanel" aria-labelledby={`category-${category}`}>
           {visibleParts.map((part) => {

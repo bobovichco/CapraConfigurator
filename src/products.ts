@@ -186,6 +186,196 @@ export const SATYR_4: ProductModelDefinition = {
   fallbackFixedColor: '#625F59',
 }
 
+const satyr3Parts: ProductPart[] = [
+  { id: 'S000', solidId: 'S000', name: 'Headband', displayCode: 'H3-01', category: 'headband', allowedFilamentMaterials: TPU_95A },
+  { id: 'S001', solidId: 'S001', name: 'Right Pivot Block', displayCode: 'H3-03.5', category: 'headband', allowedFilamentMaterials: STRUCTURAL },
+  { id: 'S002', solidId: 'S002', name: 'Right Adjustment Arm', displayCode: 'H3-03', category: 'headband', allowedFilamentMaterials: ADJUSTMENT },
+  { id: 'S003', solidId: 'S003', name: 'Left Pivot Block', displayCode: 'H3-03.5', category: 'headband', allowedFilamentMaterials: STRUCTURAL },
+  { id: 'S004', solidId: 'S004', name: 'Left Adjustment Arm', displayCode: 'H3-03', category: 'headband', allowedFilamentMaterials: ADJUSTMENT },
+  { id: 'S005', solidId: 'S005', name: 'Comfort Strap', displayCode: 'H3-02', category: 'headband', allowedFilamentMaterials: TPU_95A },
+  { id: 'S006', solidId: 'S006', name: 'Right Housing', hideSolidId: true, category: 'right-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S007', solidId: 'S007', name: 'Right Fascia', hideSolidId: true, category: 'right-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S008', solidId: 'S008', name: 'Right Pad Frame', hideSolidId: true, category: 'right-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S009', solidId: 'S009', name: 'Right Driver Grille', hideSolidId: true, category: 'right-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S010', solidId: 'S010', name: 'Right Yoke', hideSolidId: true, category: 'right-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S011', solidId: 'S011', name: 'Left Housing', hideSolidId: true, category: 'left-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S012', solidId: 'S012', name: 'Left Fascia', hideSolidId: true, category: 'left-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S013', solidId: 'S013', name: 'Left Pad Frame', hideSolidId: true, category: 'left-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S014', solidId: 'S014', name: 'Left Driver Grille', hideSolidId: true, category: 'left-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S015', solidId: 'S015', name: 'Left Yoke', hideSolidId: true, category: 'left-cup', allowedFilamentMaterials: CUP_PART },
+]
+
+export const SATYR_3: ProductModelDefinition = {
+  id: 'satyr-3',
+  name: 'Satyr 3',
+  selectorLabel: 'Satyr 3',
+  designer: 'Capra Audio',
+  ownershipNotice: 'A Capra Audio headphone',
+  isCapraHeadphone: true,
+  printFilesUrl: 'https://www.printables.com/model/1186855-satyr-3-diy-hifi-headphones',
+  printFilesSource: 'Printables',
+  assetUrl: publicAsset('satyr-3-grouped.glb'),
+  previewUrl: publicAsset('satyr-3-preview.png'),
+  maskUrl: (solidId) => publicAsset(`mask-satyr-3-${solidId.toLowerCase()}.png`),
+  initialRotation: [0.14, -0.61, 0],
+  parts: satyr3Parts,
+  defaultColors: {
+    S000: '#FB8C00', S001: '#171719', S002: '#171719', S003: '#171719',
+    S004: '#171719', S005: '#171719',
+    S006: '#171719', S007: '#FB8C00', S008: '#171719', S009: '#171719', S010: '#FB8C00',
+    S011: '#171719', S012: '#FB8C00', S013: '#171719', S014: '#171719', S015: '#FB8C00',
+  },
+  fixedColors: {
+    S016: '#1E1E1E', S017: '#F6F6F3', S018: '#1E1E1E', S019: '#F3CB7C', S020: '#F5F5F6', S021: '#625F59', S022: '#625F59', S023: '#1E1E1E', S024: '#1E1E1E',
+    S025: '#1E1E1E', S026: '#F6F6F3', S027: '#1E1E1E', S028: '#F3CB7C', S029: '#F5F5F6', S030: '#625F59', S031: '#625F59', S032: '#1E1E1E', S033: '#1E1E1E',
+  },
+  metallicSolids: ['S019', 'S020', 'S023', 'S024', 'S028', 'S029', 'S032', 'S033'],
+  fallbackFixedColor: '#625F59',
+}
+
+const satyr2Parts: ProductPart[] = [
+  { id: 'S000', solidId: 'S000', name: 'Headband', displayCode: 'H3-01', category: 'headband', allowedFilamentMaterials: TPU_95A },
+  { id: 'S001', solidId: 'S001', name: 'Right Pivot Block', displayCode: 'H3-03.5', category: 'headband', allowedFilamentMaterials: STRUCTURAL },
+  { id: 'S002', solidId: 'S002', name: 'Right Adjustment Arm', displayCode: 'H3-03', category: 'headband', allowedFilamentMaterials: ADJUSTMENT },
+  { id: 'S003', solidId: 'S003', name: 'Left Pivot Block', displayCode: 'H3-03.5', category: 'headband', allowedFilamentMaterials: STRUCTURAL },
+  { id: 'S004', solidId: 'S004', name: 'Left Adjustment Arm', displayCode: 'H3-03', category: 'headband', allowedFilamentMaterials: ADJUSTMENT },
+  { id: 'S005', solidId: 'S005', name: 'Comfort Strap', displayCode: 'H3-02', category: 'headband', allowedFilamentMaterials: TPU_95A },
+  { id: 'S006', solidId: 'S006', name: 'Right Housing', hideSolidId: true, category: 'right-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S007', solidId: 'S007', name: 'Right Baffle Frame', hideSolidId: true, category: 'right-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S008', solidId: 'S008', name: 'Right Baffle', hideSolidId: true, category: 'right-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S009', solidId: 'S009', name: 'Right Yoke', hideSolidId: true, category: 'right-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S010', solidId: 'S010', name: 'Left Housing', hideSolidId: true, category: 'left-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S011', solidId: 'S011', name: 'Left Baffle Frame', hideSolidId: true, category: 'left-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S012', solidId: 'S012', name: 'Left Baffle', hideSolidId: true, category: 'left-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S013', solidId: 'S013', name: 'Left Yoke', hideSolidId: true, category: 'left-cup', allowedFilamentMaterials: CUP_PART },
+]
+
+export const SATYR_2: ProductModelDefinition = {
+  id: 'satyr-2',
+  name: 'Satyr 2',
+  selectorLabel: 'Satyr 2',
+  designer: 'Capra Audio',
+  ownershipNotice: 'A Capra Audio headphone',
+  isCapraHeadphone: true,
+  printFilesUrl: 'https://www.printables.com/model/908999-satyr-2-diy-hifi-headphones',
+  printFilesSource: 'Printables',
+  assetUrl: publicAsset('satyr-2-grouped.glb'),
+  previewUrl: publicAsset('satyr-2-preview.png'),
+  maskUrl: (solidId) => publicAsset(`mask-satyr-2-${solidId.toLowerCase()}.png`),
+  initialRotation: [0.14, -0.61, 0],
+  parts: satyr2Parts,
+  defaultColors: {
+    S000: '#E53935', S001: '#171719', S002: '#171719', S003: '#171719', S004: '#171719',
+    S005: '#171719', S006: '#171719', S007: '#E53935', S008: '#171719', S009: '#E53935',
+    S010: '#171719', S011: '#E53935', S012: '#171719', S013: '#E53935',
+  },
+  fixedColors: {
+    S014: '#1E1E1E', S015: '#F6F6F3', S016: '#1E1E1E', S017: '#F3CB7C', S018: '#F5F5F6',
+    S019: '#625F59', S020: '#625F59', S021: '#1E1E1E', S022: '#1E1E1E', S023: '#1E1E1E',
+    S024: '#F6F6F3', S025: '#1E1E1E', S026: '#F3CB7C', S027: '#F5F5F6', S028: '#625F59',
+    S029: '#625F59', S030: '#1E1E1E', S031: '#1E1E1E',
+  },
+  metallicSolids: ['S017', 'S018', 'S021', 'S022', 'S026', 'S027', 'S030', 'S031'],
+  fallbackFixedColor: '#625F59',
+}
+
+const ouroborosParts: ProductPart[] = [
+  { id: 'S000', solidId: 'S000', name: 'Headband', displayCode: 'H3-01', category: 'headband', allowedFilamentMaterials: TPU_95A },
+  { id: 'S001', solidId: 'S001', name: 'Right Pivot Block', displayCode: 'H3-03.5', category: 'headband', allowedFilamentMaterials: STRUCTURAL },
+  { id: 'S002', solidId: 'S002', name: 'Right Adjustment Arm', displayCode: 'H3-03', category: 'headband', allowedFilamentMaterials: ADJUSTMENT },
+  { id: 'S003', solidId: 'S003', name: 'Left Pivot Block', displayCode: 'H3-03.5', category: 'headband', allowedFilamentMaterials: STRUCTURAL },
+  { id: 'S004', solidId: 'S004', name: 'Left Adjustment Arm', displayCode: 'H3-03', category: 'headband', allowedFilamentMaterials: ADJUSTMENT },
+  { id: 'S005', solidId: 'S005', name: 'Comfort Strap', displayCode: 'H3-02', category: 'headband', allowedFilamentMaterials: TPU_95A },
+  { id: 'S006', solidId: 'S006', name: 'Right Rear Housing', hideSolidId: true, category: 'right-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S007', solidId: 'S007', name: 'Right Fascia', hideSolidId: true, category: 'right-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S008', solidId: 'S008', name: 'Right Pad Mount', hideSolidId: true, category: 'right-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S009', solidId: 'S009', name: 'Right Driver Grille', hideSolidId: true, category: 'right-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S010', solidId: 'S010', name: 'Right Baffle Retention Plate', hideSolidId: true, category: 'right-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S011', solidId: 'S011', name: 'Right Driver Mount', hideSolidId: true, category: 'right-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S012', solidId: 'S012', name: 'Right Gasket', hideSolidId: true, category: 'right-cup', allowedFilamentMaterials: TPU_95A },
+  { id: 'S013', solidId: 'S013', name: 'Right Yoke', hideSolidId: true, category: 'right-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S014', solidId: 'S014', name: 'Left Rear Housing', hideSolidId: true, category: 'left-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S015', solidId: 'S015', name: 'Left Fascia', hideSolidId: true, category: 'left-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S016', solidId: 'S016', name: 'Left Pad Mount', hideSolidId: true, category: 'left-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S017', solidId: 'S017', name: 'Left Driver Grille', hideSolidId: true, category: 'left-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S018', solidId: 'S018', name: 'Left Baffle Retention Plate', hideSolidId: true, category: 'left-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S019', solidId: 'S019', name: 'Left Driver Mount', hideSolidId: true, category: 'left-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S020', solidId: 'S020', name: 'Left Gasket', hideSolidId: true, category: 'left-cup', allowedFilamentMaterials: TPU_95A },
+  { id: 'S021', solidId: 'S021', name: 'Left Yoke', hideSolidId: true, category: 'left-cup', allowedFilamentMaterials: CUP_PART },
+]
+
+export const OUROBOROS: ProductModelDefinition = {
+  id: 'ouroboros',
+  name: 'Ouroboros',
+  selectorLabel: 'Ouroboros',
+  designer: 'Capra Audio',
+  ownershipNotice: 'A Capra Audio headphone',
+  isCapraHeadphone: true,
+  printFilesUrl: 'https://www.printables.com/model/891812-ouroboros-diy-hifi-headphones',
+  printFilesSource: 'Printables',
+  assetUrl: publicAsset('ouroboros-grouped.glb'),
+  previewUrl: publicAsset('ouroboros-preview.png'),
+  maskUrl: (solidId) => publicAsset(`mask-ouroboros-${solidId.toLowerCase()}.png`),
+  initialRotation: [0.14, -0.61, 0],
+  parts: ouroborosParts,
+  defaultColors: {
+    S000: '#A0A0A0', S001: '#171719', S002: '#A0A0A0', S003: '#171719', S004: '#A0A0A0',
+    S005: '#171719', S006: '#171719', S007: '#171719', S008: '#171719', S009: '#171719',
+    S010: '#171719', S011: '#171719', S012: '#171719', S013: '#171719', S014: '#171719',
+    S015: '#171719', S016: '#171719', S017: '#171719', S018: '#171719', S019: '#171719',
+    S020: '#171719', S021: '#171719',
+  },
+  fixedColors: {
+    S022: '#1E1E1E', S023: '#A0A0A0', S024: '#625F59', S025: '#625F59', S026: '#1E1E1E',
+    S027: '#A0A0A0', S028: '#625F59', S029: '#625F59',
+  },
+  variantGroups: [{
+    id: 'cup-style',
+    label: 'Cup style',
+    partIds: ['S006', 'S007', 'S014', 'S015'],
+    defaultOptionId: 'fascia',
+    options: [
+      { id: 'fascia', name: 'With fascia', solidIdsByPart: { S006: ['S006'], S007: ['S007'], S014: ['S014'], S015: ['S015'] } },
+      { id: 'plain', name: 'No fascia', solidIdsByPart: { S006: ['R100'], S007: [], S014: ['R101'], S015: [] } },
+    ],
+  }],
+  metallicSolids: ['S023', 'S024', 'S025', 'S027', 'S028', 'S029'],
+  fallbackFixedColor: '#625F59',
+}
+
+const faunusParts: ProductPart[] = [
+  { id: 'S000', solidId: 'S000', name: 'Right Housing', hideSolidId: true, category: 'right-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S001', solidId: 'S001', name: 'Right Grille', hideSolidId: true, category: 'right-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S002', solidId: 'S002', name: 'Left Housing', hideSolidId: true, category: 'left-cup', allowedFilamentMaterials: CUP_PART },
+  { id: 'S003', solidId: 'S003', name: 'Left Grille', hideSolidId: true, category: 'left-cup', allowedFilamentMaterials: CUP_PART },
+]
+
+// The headband is a bought Koss-style part, so only the cups are customizable.
+export const FAUNUS: ProductModelDefinition = {
+  id: 'faunus',
+  name: 'Faunus v1.1',
+  selectorLabel: 'Faunus v1.1',
+  designer: 'Capra Audio',
+  ownershipNotice: 'A Capra Audio headphone',
+  isCapraHeadphone: true,
+  printFilesUrl: 'https://www.printables.com/model/910930-faunus-v11-diy-hifi-headphones',
+  printFilesSource: 'Printables',
+  assetUrl: publicAsset('faunus-grouped.glb'),
+  previewUrl: publicAsset('faunus-preview.png'),
+  maskUrl: (solidId) => publicAsset(`mask-faunus-${solidId.toLowerCase()}.png`),
+  initialRotation: [0.14, -0.61, 0],
+  parts: faunusParts,
+  defaultColors: {
+    S000: '#171719', S001: '#171719', S002: '#171719', S003: '#171719',
+  },
+  fixedColors: {
+    S004: '#F2A31B', S005: '#F5F5F6', S006: '#F2A31B', S007: '#F5F5F6', S008: '#A0A0A0',
+    S009: '#1E1E1E', S010: '#1E1E1E',
+  },
+  metallicSolids: ['S008'],
+  fallbackFixedColor: '#625F59',
+}
+
 const openOmegaParts: ProductPart[] = [
   { id: 'S000', solidId: 'S000', name: 'Headband', displayCode: 'H3-01', category: 'headband', allowedFilamentMaterials: TPU_95A },
   { id: 'S001', solidId: 'S001', name: 'Right Pivot Block', displayCode: 'H3-03.5', category: 'headband', allowedFilamentMaterials: STRUCTURAL },
@@ -386,6 +576,10 @@ export const HEADAMAME_V2: ProductModelDefinition = {
 const SHOW_183X_IN_MODEL_SELECTOR = false
 export const PRODUCT_MODELS: ProductModelDefinition[] = [
   SATYR_4,
+  SATYR_3,
+  SATYR_2,
+  OUROBOROS,
+  FAUNUS,
   OPEN_OMEGA,
   HEADAMAME_V2,
   ...(SHOW_183X_IN_MODEL_SELECTOR ? [MODEL_183X] : []),

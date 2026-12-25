@@ -10,7 +10,7 @@ vi.mock('../src/filaments', async (importOriginal) => {
 
 import App, { configuratorPartIdForObject } from '../src/App'
 import { findFilamentRecommendations } from '../src/filaments'
-import { HEADAMAME_V2, MODEL_183X, OPEN_OMEGA, PRODUCT_MODEL_BY_ID, SATYR_4 } from '../src/products'
+import { FAUNUS, HEADAMAME_V2, MODEL_183X, OPEN_OMEGA, OUROBOROS, PRODUCT_MODEL_BY_ID, SATYR_2, SATYR_3, SATYR_4 } from '../src/products'
 import * as THREE from 'three'
 
 beforeAll(() => {
@@ -254,6 +254,73 @@ describe('Satyr 4 guide labels', () => {
       modelId: 'satyr-4',
       variants: { 'outer-grille-style': 'blade-runner' },
     })
+  })
+})
+
+describe('Satyr 3 model', () => {
+  it('registers mirrored cup parts with complete defaults', () => {
+    expect(PRODUCT_MODEL_BY_ID['satyr-3']).toBe(SATYR_3)
+    const cup = (side: 'Left' | 'Right') => SATYR_3.parts
+      .filter((part) => part.category === (side === 'Left' ? 'left-cup' : 'right-cup'))
+      .map((part) => part.name.replace(`${side} `, ''))
+    expect(cup('Left')).toEqual(['Housing', 'Fascia', 'Pad Frame', 'Driver Grille', 'Yoke'])
+    expect(cup('Right')).toEqual(cup('Left'))
+    expect(Object.keys(SATYR_3.defaultColors).sort()).toEqual(SATYR_3.parts.map((part) => part.id).sort())
+    expect(SATYR_3.parts.some((part) => part.id in SATYR_3.fixedColors)).toBe(false)
+  })
+
+  it('has a permanent link and appears in the model selector', () => {
+    window.history.replaceState({}, '', '/?model=satyr-3')
+    render(<App />)
+    expect(screen.getByRole('combobox', { name: 'Headphone model' })).toHaveValue('satyr-3')
+    expect(screen.getByRole('option', { name: 'Satyr 3' })).toBeInTheDocument()
+    expect(screen.getByText('Satyr 3 · 16 customizable parts')).toBeVisible()
+    expect(screen.getByRole('link', { name: /Get print files Printables/i })).toHaveAttribute(
+      'href', 'https://www.printables.com/model/1186855-satyr-3-diy-hifi-headphones',
+    )
+  })
+})
+
+describe('Satyr 2, Ouroboros, and Faunus models', () => {
+  it.each([
+    [SATYR_2, 'satyr-2', 14],
+    [OUROBOROS, 'ouroboros', 22],
+    [FAUNUS, 'faunus', 4],
+  ] as const)('registers $name with matching cups and complete defaults', (model, id, partCount) => {
+    expect(PRODUCT_MODEL_BY_ID[id]).toBe(model)
+    expect(model.parts).toHaveLength(partCount)
+    const cup = (side: 'Left' | 'Right') => model.parts
+      .filter((part) => part.category === (side === 'Left' ? 'left-cup' : 'right-cup'))
+      .map((part) => part.name.replace(`${side} `, ''))
+    expect(cup('Left')).toEqual(cup('Right'))
+    expect(Object.keys(model.defaultColors).sort()).toEqual(model.parts.map((part) => part.id).sort())
+    expect(model.parts.some((part) => part.id in model.fixedColors)).toBe(false)
+
+    window.history.replaceState({}, '', `/?model=${id}`)
+    render(<App />)
+    expect(screen.getByRole('combobox', { name: 'Headphone model' })).toHaveValue(id)
+    expect(screen.getByText(`${model.name} · ${partCount} customizable parts`)).toBeVisible()
+    expect(screen.getByRole('link', { name: /Get print files Printables/i })).toHaveAttribute('href', model.printFilesUrl)
+  })
+
+  it('hides the headband tab when a model has no printed headband', () => {
+    render(<App />)
+    const selector = screen.getByRole('combobox', { name: 'Headphone model' })
+    fireEvent.change(selector, { target: { value: 'faunus' } })
+    expect(screen.queryByRole('tab', { name: 'Headband' })).not.toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'Right Cup' })).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByRole('button', { name: 'Right Housing' })).toBeVisible()
+    fireEvent.change(selector, { target: { value: 'satyr-4' } })
+    expect(screen.getByRole('tab', { name: 'Headband' })).toHaveAttribute('aria-selected', 'true')
+  })
+
+  it('switches both Ouroboros cups between fascia styles', () => {
+    window.history.replaceState({}, '', '/?model=ouroboros')
+    render(<App />)
+    fireEvent.click(screen.getByRole('tab', { name: 'Left Cup' }))
+    fireEvent.change(screen.getByRole('combobox', { name: 'Left Rear Housing style' }), { target: { value: 'plain' } })
+    fireEvent.click(screen.getByRole('tab', { name: 'Right Cup' }))
+    expect(screen.getByRole('combobox', { name: 'Right Rear Housing style' })).toHaveValue('plain')
   })
 })
 
